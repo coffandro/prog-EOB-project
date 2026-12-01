@@ -7,63 +7,107 @@ class_name CharacterCreator extends Control
 @export var class_dropdown: OptionButton
 @export var image_picker_button: ImagePickerButton
 @export var character_tabs: Array[CharacterTab]
+@export var play_button: Button
+@export var template_load_button: Button
+@export var template_load_dialog: AcceptDialog
 
 var party: Party
-var characters: Array[Character];
-var current_character: int = 0:
-	get :
-		return current_character;
-	set (value) :
-		change_character(value, false);
-		current_character = value;
+var characters: Array[Character]
+var current_character: int = 0
 
 func _ready() -> void:
-	party = PartyManager.get_party()
-	characters = party.characters;
-	
-	var tab_index := 0
-	for tab in character_tabs:
-		tab.set_character(characters[tab_index])
-		
-		character_tabs[tab_index].pressed.connect(
-			func() -> void:
-				_on_character_tab_clicked(tab_index)
-		)
-		
-		tab_index += 1
+	party = PartyManager.get_or_create_party()
+	characters = party.characters
+
+	for index in character_tabs.size():
+		var tab: CharacterTab = character_tabs[index]
+		tab.set_character(characters[index])
+		tab.pressed.connect(_on_character_tab_clicked.bind(index))
 	
 	image_picker_button.texture_found.connect(_on_texture_found)
+	play_button.pressed.connect(_on_play_button_pressed)
+	template_load_button.pressed.connect(_on_template_load_pressed)
+	template_load_dialog.confirmed.connect(_on_template_load_accept)
 	
-	current_character = 0;
+	change_character(0, false)
+	PartyManager.party_changed.connect(_on_party_changed)
 
 func save_changes() -> void:
-	characters[current_character].name = name_edit.text
-	characters[current_character].bio = bio_edit.text
-	characters[current_character].race = race_dropdown.selected
-	characters[current_character].role = class_dropdown.selected
+	if current_character < 0 or current_character >= characters.size():
+		return
+	
+	var character: Character = characters[current_character]
+	if character == null:
+		return
+	
+	character.name = name_edit.text
+	character.bio = bio_edit.text
+	character.race = race_dropdown.selected
+	character.role = class_dropdown.selected
 	
 	party.characters = characters
 
 func change_character(index: int, save_first: bool = true) -> void:
+	if index < 0 or index >= characters.size():
+		return
+	
 	if save_first:
 		save_changes()
 	
-	name_edit.text = characters[current_character].name
-	bio_edit.text = characters[current_character].bio
-	race_dropdown.selected = characters[current_character].race
-	class_dropdown.selected = characters[current_character].role
-	image_picker_button.texture = characters[index].icon
+	current_character = index
 	
-	var tab_index := 0
-	for tab in character_tabs:
-		tab.set_character(characters[tab_index])
-		
-		tab_index += 1
+	var character: Character = characters[index]
+	if character == null:
+		return
+	
+	name_edit.text = character.name
+	bio_edit.text = character.bio
+	race_dropdown.selected = character.race
+	class_dropdown.selected = character.role
+	image_picker_button.texture = character.icon
 
 func _on_character_tab_clicked(index: int) -> void:
-	current_character = index
-
-func _on_texture_found(texture: Texture) -> void:
-	characters[current_character].icon = texture
+	if index == current_character:
+		return
 	
-	change_character(current_character)
+	change_character(index)
+
+func _on_texture_found(texture: Texture2D) -> void:
+	save_changes()
+	
+	var character: Character = characters[current_character]
+	if character == null:
+		return
+	
+	character.set_icon(texture, current_character)
+	image_picker_button.texture = character.icon
+	character_tabs[current_character].set_character(character)
+
+func _on_template_load_pressed() -> void:
+	template_load_dialog.popup_centered_clamped()
+
+func _on_template_load_accept() -> void:
+	PartyManager.load_template_party()
+
+func _on_party_changed(new_party: Party) -> void:
+	party = new_party
+	characters = party.characters
+	
+	for index in character_tabs.size():
+		character_tabs[index].set_character(characters[index])
+	
+	var index: int = clampi(current_character, 0, characters.size() - 1)
+	change_character(index, false)
+
+func _on_play_button_pressed() -> void:
+	_save()
+
+func _exit_tree() -> void:
+	if party == null or not is_instance_valid(PartyManager):
+		return
+	
+	_save()
+
+func _save() -> void:
+	save_changes()
+	PartyManager.save_party()

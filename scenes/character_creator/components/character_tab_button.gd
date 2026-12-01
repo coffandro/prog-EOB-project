@@ -6,5 +6,11 @@ class_name CharacterTab extends Button
 
 func set_character(new_character: Character) -> void:
 	character = new_character
-	
-	texture_rect.texture = character.icon
+
+	if texture_rect == null:
+		return
+
+	if character != null:
+		texture_rect.texture = character.icon
+	else:
+		texture_rect.texture = null

@@ -5,4 +5,4 @@
 
 [node name="PartyManager" type="Node" unique_id=459794167]
 script = ExtResource("1_takmg")
-party = ExtResource("2_43lxi")
+template_party = ExtResource("2_43lxi")

@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://d1vywpg6xwfan" path="res://ui/image_picker_button.tscn" id="4_bj6vp"]
 [ext_resource type="PackedScene" uid="uid://xffdvirvcv17" path="res://ui/spacer.tscn" id="10_1q3fu"]
 
-[node name="CharacterCreator" type="MarginContainer" unique_id=1661373883 node_paths=PackedStringArray("name_edit", "bio_edit", "race_dropdown", "class_dropdown", "image_picker_button", "character_tabs")]
+[node name="CharacterCreator" type="MarginContainer" unique_id=1661373883 node_paths=PackedStringArray("name_edit", "bio_edit", "race_dropdown", "class_dropdown", "image_picker_button", "character_tabs", "play_button", "template_load_button", "template_load_dialog")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -16,12 +16,15 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 script = ExtResource("1_sa8vp")
-name_edit = NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/GridContainer/NameEdit")
-bio_edit = NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/GridContainer/BioEdit")
-race_dropdown = NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/GridContainer/RaceDropdown")
-class_dropdown = NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/GridContainer/ClassDropdown")
-image_picker_button = NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/GridContainer/ImagePickerButton")
+name_edit = NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer2/MarginContainer/VBoxContainer/GridContainer/NameEdit")
+bio_edit = NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer2/MarginContainer/VBoxContainer/GridContainer/BioEdit")
+race_dropdown = NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer2/MarginContainer/VBoxContainer/GridContainer/RaceDropdown")
+class_dropdown = NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer2/MarginContainer/VBoxContainer/GridContainer/ClassDropdown")
+image_picker_button = NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer2/MarginContainer/VBoxContainer/GridContainer/ImagePickerButton")
 character_tabs = [NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/CharacterTabButton"), NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/CharacterTabButton2"), NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/CharacterTabButton3"), NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/CharacterTabButton4")]
+play_button = NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/PlayButton")
+template_load_button = NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer3/MarginContainer/VBoxContainer/TemplateButton")
+template_load_dialog = NodePath("AcceptDialog")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=271989749]
 layout_mode = 2
@@ -41,11 +44,9 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1427907257]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 48
 text = "Team Creation"
-
-[node name="Spacer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=842777820 instance=ExtResource("10_1q3fu")]
-layout_mode = 2
 
 [node name="PlayButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=980761625]
 layout_mode = 2
@@ -85,73 +86,64 @@ layout_mode = 2
 [node name="CharacterTabButton4" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer/MarginContainer/VBoxContainer" unique_id=1302490269 instance=ExtResource("2_24lvq")]
 layout_mode = 2
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1296920598]
+[node name="PanelContainer2" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=2068532412]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=2068532412]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/PanelContainer" unique_id=279114434]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer2" unique_id=279114434]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/PanelContainer/MarginContainer" unique_id=331968704]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer2/MarginContainer" unique_id=331968704]
 layout_mode = 2
 
-[node name="DetailsLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer" unique_id=158239507]
+[node name="DetailsLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer2/MarginContainer/VBoxContainer" unique_id=158239507]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Details"
-horizontal_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer" unique_id=1278540213]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="GridContainer" type="GridContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=706738492]
+[node name="GridContainer" type="GridContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer2/MarginContainer/VBoxContainer" unique_id=706738492]
 layout_mode = 2
 size_flags_horizontal = 3
 columns = 2
 
-[node name="IconLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=808952541]
+[node name="IconLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer2/MarginContainer/VBoxContainer/GridContainer" unique_id=808952541]
 layout_mode = 2
 text = "Image"
 
-[node name="ImagePickerButton" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=157054244 instance=ExtResource("4_bj6vp")]
+[node name="ImagePickerButton" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer2/MarginContainer/VBoxContainer/GridContainer" unique_id=157054244 instance=ExtResource("4_bj6vp")]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="NameLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=794963557]
+[node name="NameLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer2/MarginContainer/VBoxContainer/GridContainer" unique_id=794963557]
 layout_mode = 2
 text = "Name"
 
-[node name="NameEdit" type="TextEdit" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=800802707]
+[node name="NameEdit" type="TextEdit" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer2/MarginContainer/VBoxContainer/GridContainer" unique_id=800802707]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "Bilbo"
 
-[node name="BioLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=1570156568]
+[node name="BioLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer2/MarginContainer/VBoxContainer/GridContainer" unique_id=1570156568]
 layout_mode = 2
 text = "Description"
 
-[node name="BioEdit" type="TextEdit" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=1417576164]
+[node name="BioEdit" type="TextEdit" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer2/MarginContainer/VBoxContainer/GridContainer" unique_id=1417576164]
 custom_minimum_size = Vector2(0, 125)
 layout_mode = 2
 placeholder_text = "In a hole in the ground there
 lived a hobbit..."
 
-[node name="RaceLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=845393875]
+[node name="RaceLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer2/MarginContainer/VBoxContainer/GridContainer" unique_id=845393875]
 layout_mode = 2
 text = "Race"
 
-[node name="RaceDropdown" type="OptionButton" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=674416313]
+[node name="RaceDropdown" type="OptionButton" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer2/MarginContainer/VBoxContainer/GridContainer" unique_id=674416313]
 layout_mode = 2
 item_count = 4
 popup/item_0/text = "Human"
@@ -163,11 +155,11 @@ popup/item_2/id = 2
 popup/item_3/text = "Harfling"
 popup/item_3/id = 3
 
-[node name="ClassLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=541527990]
+[node name="ClassLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer2/MarginContainer/VBoxContainer/GridContainer" unique_id=541527990]
 layout_mode = 2
 text = "Class"
 
-[node name="ClassDropdown" type="OptionButton" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/GridContainer" unique_id=1650128275]
+[node name="ClassDropdown" type="OptionButton" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer2/MarginContainer/VBoxContainer/GridContainer" unique_id=1650128275]
 layout_mode = 2
 item_count = 4
 popup/item_0/text = "Warrior"
@@ -179,5 +171,27 @@ popup/item_2/id = 2
 popup/item_3/text = "Cleric"
 popup/item_3/id = 3
 
-[node name="Spacer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1855443738 instance=ExtResource("10_1q3fu")]
+[node name="PanelContainer3" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1111789754]
 layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer3" unique_id=1213813062]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer3/MarginContainer" unique_id=1261932410]
+layout_mode = 2
+
+[node name="Spacer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer3/MarginContainer/VBoxContainer" unique_id=842777820 instance=ExtResource("10_1q3fu")]
+layout_mode = 2
+
+[node name="TemplateButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer3/MarginContainer/VBoxContainer" unique_id=1202205620]
+layout_mode = 2
+text = "Load Template Party"
+
+[node name="AcceptDialog" type="AcceptDialog" parent="." unique_id=921854303]
+ok_button_text = "Accept"
+dialog_text = "This will wipe all your changes, are you sure?"
