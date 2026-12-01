@@ -7,6 +7,7 @@ class_name CharacterCreator extends Control
 @export var class_dropdown: OptionButton
 @export var image_picker_button: ImagePickerButton
 @export var character_tabs: Array[CharacterTab]
+@export var return_button: Button
 @export var play_button: Button
 @export var template_load_button: Button
 @export var template_load_dialog: AcceptDialog
@@ -25,6 +26,7 @@ func _ready() -> void:
 		tab.pressed.connect(_on_character_tab_clicked.bind(index))
 	
 	image_picker_button.texture_found.connect(_on_texture_found)
+	return_button.pressed.connect(_on_return_button_pressed)
 	play_button.pressed.connect(_on_play_button_pressed)
 	template_load_button.pressed.connect(_on_template_load_pressed)
 	template_load_dialog.confirmed.connect(_on_template_load_accept)
@@ -98,6 +100,9 @@ func _on_party_changed(new_party: Party) -> void:
 	
 	var index: int = clampi(current_character, 0, characters.size() - 1)
 	change_character(index, false)
+
+func _on_return_button_pressed() -> void:
+	PageStack.go_back()
 
 func _on_play_button_pressed() -> void:
 	_save()

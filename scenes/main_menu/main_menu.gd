@@ -16,7 +16,7 @@ func play_box_anim() -> void:
 	tween.tween_callback(play_box_anim)
 
 func _start_game() -> void:
-	get_tree().change_scene_to_file(load_path)
+	PageStack.go_to_page(load_path)
 
 func _on_new_game_button_pressed() -> void:
 	PartyManager.new_party()

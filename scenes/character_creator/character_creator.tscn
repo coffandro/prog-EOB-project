@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://d1vywpg6xwfan" path="res://ui/image_picker_button.tscn" id="4_bj6vp"]
 [ext_resource type="PackedScene" uid="uid://xffdvirvcv17" path="res://ui/spacer.tscn" id="10_1q3fu"]
 
-[node name="CharacterCreator" type="MarginContainer" unique_id=1661373883 node_paths=PackedStringArray("name_edit", "bio_edit", "race_dropdown", "class_dropdown", "image_picker_button", "character_tabs", "play_button", "template_load_button", "template_load_dialog")]
+[node name="CharacterCreator" type="MarginContainer" unique_id=1661373883 node_paths=PackedStringArray("name_edit", "bio_edit", "race_dropdown", "class_dropdown", "image_picker_button", "character_tabs", "return_button", "play_button", "template_load_button", "template_load_dialog")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -22,6 +22,7 @@ race_dropdown = NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxConta
 class_dropdown = NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer2/MarginContainer/VBoxContainer/GridContainer/ClassDropdown")
 image_picker_button = NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer2/MarginContainer/VBoxContainer/GridContainer/ImagePickerButton")
 character_tabs = [NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/CharacterTabButton"), NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/CharacterTabButton2"), NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/CharacterTabButton3"), NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer/MarginContainer/VBoxContainer/CharacterTabButton4")]
+return_button = NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/ReturnButton")
 play_button = NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/PlayButton")
 template_load_button = NodePath("PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer3/MarginContainer/VBoxContainer/TemplateButton")
 template_load_dialog = NodePath("AcceptDialog")
@@ -42,11 +43,17 @@ layout_mode = 2
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1104473415]
 layout_mode = 2
 
+[node name="ReturnButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=525437526]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Return"
+
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1427907257]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 48
 text = "Team Creation"
+horizontal_alignment = 1
 
 [node name="PlayButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=980761625]
 layout_mode = 2
