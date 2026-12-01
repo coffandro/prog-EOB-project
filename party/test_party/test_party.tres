@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="Party" format=3 uid="uid://cs64eu5kyvw82"]
+
+[ext_resource type="Script" uid="uid://b3gu2kv1lofll" path="res://party/character.gd" id="1_3hctd"]
+[ext_resource type="Texture2D" uid="uid://i4t015f2r8fe" path="res://party/test_party/Legolas.png" id="1_mo2up"]
+[ext_resource type="Script" uid="uid://b2vqawpxf2ius" path="res://party/party.gd" id="2_3xty4"]
+[ext_resource type="Texture2D" uid="uid://dpnxubxeotcp8" path="res://party/test_party/Gandalf.png" id="3_ugbei"]
+[ext_resource type="Texture2D" uid="uid://cdgrsrhchaot1" path="res://party/test_party/Bilbo.png" id="5_mo2up"]
+[ext_resource type="Texture2D" uid="uid://cs4qw0njtikld" path="res://party/test_party/Gimli.png" id="5_y7fxx"]
+
+[sub_resource type="Resource" id="Resource_thqnq"]
+script = ExtResource("1_3hctd")
+name = "Legolas"
+bio = "HOT!"
+icon = ExtResource("1_mo2up")
+role = 1
+race = 1
+metadata/_custom_type_script = "uid://b3gu2kv1lofll"
+
+[sub_resource type="Resource" id="Resource_3i2ge"]
+script = ExtResource("1_3hctd")
+name = "Gandalf"
+bio = "The big one"
+icon = ExtResource("3_ugbei")
+role = 2
+metadata/_custom_type_script = "uid://b3gu2kv1lofll"
+
+[sub_resource type="Resource" id="Resource_ugbei"]
+script = ExtResource("1_3hctd")
+name = "Ghimli"
+bio = "Also kinda hot..."
+icon = ExtResource("5_y7fxx")
+metadata/_custom_type_script = "uid://b3gu2kv1lofll"
+
+[sub_resource type="Resource" id="Resource_3xty4"]
+script = ExtResource("1_3hctd")
+name = "Bilbo"
+bio = "Smol"
+icon = ExtResource("5_mo2up")
+role = 1
+race = 3
+metadata/_custom_type_script = "uid://b3gu2kv1lofll"
+
+[resource]
+script = ExtResource("2_3xty4")
+first_character = SubResource("Resource_thqnq")
+second_character = SubResource("Resource_ugbei")
+third_character = SubResource("Resource_3xty4")
+fourth_character = SubResource("Resource_3i2ge")
+metadata/_custom_type_script = "uid://b2vqawpxf2ius"

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://d1vywpg6xwfan"]
+
+[ext_resource type="Script" uid="uid://0mkkjyw030ne" path="res://ui/image_picker_button.gd" id="1_ia1fk"]
+[ext_resource type="Texture2D" uid="uid://c2qfgoko5bpo6" path="res://icon.svg" id="2_5jo7m"]
+
+[node name="ImagePickerButton" type="MarginContainer" unique_id=1259704686 node_paths=PackedStringArray("preview")]
+custom_minimum_size = Vector2(160, 160)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -992.0
+offset_bottom = -488.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ia1fk")
+texture = ExtResource("2_5jo7m")
+preview = NodePath("MarginContainer/TextureRect")
+
+[node name="Button" type="Button" parent="." unique_id=1226900762]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=125212977]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer" unique_id=789736255]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+texture = ExtResource("2_5jo7m")
+expand_mode = 1
+stretch_mode = 5
+
+[connection signal="pressed" from="Button" to="." method="_on_pressed"]

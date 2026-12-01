@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cff5wxpn7othq"]
+
+[ext_resource type="Script" uid="uid://dyavfunsx3hwy" path="res://globals/party_manager.gd" id="1_takmg"]
+[ext_resource type="Resource" uid="uid://cs64eu5kyvw82" path="res://party/test_party/test_party.tres" id="2_43lxi"]
+
+[node name="PartyManager" type="Node" unique_id=459794167]
+script = ExtResource("1_takmg")
+party = ExtResource("2_43lxi")
