@@ -12,6 +12,10 @@ cube = NodePath("Cube")
 cube_spin_time = 150.0
 continue_button = NodePath("MarginContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer/ContinueButton")
 
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1637537845]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1686985090]
 transform = Transform3D(0.70710677, -0.4055798, 0.579228, 0, 0.81915206, 0.57357645, -0.70710677, -0.4055798, 0.579228, 10, 10, 10)
 projection = 1
