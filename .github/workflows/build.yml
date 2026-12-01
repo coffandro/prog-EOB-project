@@ -1,0 +1,62 @@
+name: Build & Publish
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Only one build runs at a time. A newer push cancels the run that is
+# already in progress (including its itch.io upload).
+concurrency:
+  group: godot-build-and-publish
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.7.2"
+  # Optional repository variables (Settings -> Secrets and variables -> Actions -> Variables).
+  ITCH_USER: ${{ vars.ITCH_USER || 'coffandro' }}
+  ITCH_GAME: ${{ vars.ITCH_GAME || 'prog-eob-project' }}
+  ITCH_CHANNEL: ${{ vars.ITCH_CHANNEL || 'html5' }}
+
+jobs:
+  build:
+    name: Build Web & publish to itch.io
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Export Godot project
+        uses: firebelley/godot-export@v8.0.0
+        with:
+          # Godot 4.7.2 release binaries, mirrored in the official godot-builds repo.
+          godot_executable_download_url: https://github.com/godotengine/godot-builds/releases/download/${{ env.GODOT_VERSION }}-stable/Godot_v${{ env.GODOT_VERSION }}-stable_linux.x86_64.zip
+          godot_export_templates_download_url: https://github.com/godotengine/godot-builds/releases/download/${{ env.GODOT_VERSION }}-stable/Godot_v${{ env.GODOT_VERSION }}-stable_export_templates.tpz
+          relative_project_path: ./
+          # Cache the ~1.2 GB export templates between runs.
+          cache: true
+          # Puts the export at the path from export_presets.cfg (build/web/index.html).
+          use_preset_export_path: true
+          presets_to_export: Web
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-${{ github.sha }}
+          path: build/web
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Publish to itch.io
+        uses: GameDev-Masters/publish-to-itch-with-butler@1.0.1-linux
+        with:
+          api-key: ${{ secrets.BUTLER_API_KEY }}
+          itch_user: ${{ env.ITCH_USER }}
+          itch_game: ${{ env.ITCH_GAME }}
+          channel: ${{ env.ITCH_CHANNEL }}
+          package: ./build/web/
+          version: ${{ github.run_number }}
