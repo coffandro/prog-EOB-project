@@ -3,6 +3,18 @@
 [ext_resource type="Script" uid="uid://chc48lljylixb" path="res://scenes/main_menu/main_menu.gd" id="1_0ebjn"]
 [ext_resource type="PackedScene" uid="uid://xffdvirvcv17" path="res://ui/spacer.tscn" id="1_fsom3"]
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0ebjn"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ob46e"]
+sky_material = SubResource("ProceduralSkyMaterial_0ebjn")
+
+[sub_resource type="Environment" id="Environment_uqeha"]
+background_mode = 2
+sky = SubResource("Sky_ob46e")
+glow_enabled = true
+
 [sub_resource type="BoxMesh" id="BoxMesh_1b6gl"]
 
 [node name="MainMenu" type="Node3D" unique_id=941570874 node_paths=PackedStringArray("cube", "continue_button")]
@@ -11,6 +23,9 @@ load_path = "uid://b1vixl3ypdihu"
 cube = NodePath("Cube")
 cube_spin_time = 150.0
 continue_button = NodePath("MarginContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer/ContinueButton")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=843431805]
+environment = SubResource("Environment_uqeha")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1637537845]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
